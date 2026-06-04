@@ -58,6 +58,7 @@ Set up the development environment:
 
 ```bash
 uv sync
+git config core.hooksPath .githooks
 ```
 
 Run the app during development:

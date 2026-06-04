@@ -20,4 +20,11 @@ packages = ["src/git_oolho"]
 [dependency-groups]
 dev = [
     "pytest",
+    "ruff",
 ]
+
+[tool.ruff]
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

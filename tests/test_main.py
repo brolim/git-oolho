@@ -5,11 +5,16 @@ from PyQt6.QtWidgets import QApplication, QLabel
 from git_oolho.main import main
 
 
-@pytest.fixture()
+@pytest.fixture(scope="session")
 def qapp():
     app = QApplication.instance() or QApplication(["git-oolho"])
     yield app
-    for w in app.topLevelWidgets():
+
+
+@pytest.fixture(autouse=True)
+def _cleanup_widgets(qapp):
+    yield
+    for w in qapp.topLevelWidgets():
         w.close()
 
 
